@@ -29,6 +29,7 @@ test('height-enabled vector tiles render in 3D and switching preserves ward sele
   })
   await page.goto('/')
   const map = page.locator('.map-canvas')
+  await page.getByRole('button', { name: '3D buildings' }).click()
   await expect(map).toHaveAttribute('data-perspective', '3d')
   await expect(page.getByText('Public building heights may be estimated')).toBeVisible()
   await page.getByRole('button', { name: 'Rotate map left' }).click()

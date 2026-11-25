@@ -68,7 +68,7 @@ const hasRealMapSources = Boolean(config.wardGeoJson || config.wardTiles || conf
 function MapLegend() {
   return (
     <div className="map-legend" aria-label="Ward map legend">
-      <strong>Inspection Index</strong>
+      <strong>Inspection priority · 0–100</strong>
       <ul>
         {scoreBands.map((band) => <li key={band.id} title={band.label}><i className="swatch" style={{ backgroundColor: band.color }} /><span>{band.range}</span></li>)}
         <li><i className="swatch hatch-swatch" style={{ backgroundColor: insufficientBand.color }} /><span>Insufficient data</span></li>
@@ -105,6 +105,7 @@ export default function Dashboard() {
   const meta = useResource(loadMeta)
   const health = useResource(loadHealth, !config.mock)
   const city = meta.state.status === 'ready' ? meta.state.data : undefined
+  const cityLabel = city?.city ? city.city[0].toUpperCase() + city.city.slice(1) : 'City'
   const useApiData = !config.requireReal || Boolean(city)
   const wards = useResource(listAllWards, useApiData)
   const synthetic = isSyntheticDataset(city)
@@ -234,9 +235,11 @@ export default function Dashboard() {
         {(mapOpened || isOverview) && <div className="workspace-view" hidden={!isOverview}>
         <div className="workspace-heading">
           <div>
-            <h1><Activity size={21} /> {city?.city ?? 'City'} monitoring</h1>
+              <div className="page-title-line"><span className="eyebrow">CITY INTELLIGENCE · DELHI PILOT</span><span className="live-chip"><i />{config.mock ? 'Demonstration' : 'Data service'}</span></div>
+              <h1><Activity size={21} /> {cityLabel} inspection atlas</h1>
+              <p className="heading-summary">A map-led view of relative ground-motion indicators and ward inspection priorities.</p>
             <div className="source-status">{synthetic ? <FlaskConical size={14} /> : <Activity size={14} />}
-              <strong>{config.e9 ? 'Internal Delhi · E9 API' : config.internal ? 'Internal Delhi candidate preview' : config.mock ? 'Synthetic data preview' : synthetic ? 'Live API · synthetic demo data' : 'Live API'}</strong>
+              <strong>{config.e9 ? 'Authorized Delhi internal preview' : config.internal ? 'Delhi candidate preview' : config.mock ? 'Synthetic data preview' : synthetic ? 'Live API · synthetic demo data' : 'Live API'}</strong>
               <span>{config.mock ? 'Fictional ward scores, boundaries and radar observations' : synthetic ? 'Fictional ward metrics and boundaries' : city?.data_vintage}</span>
               {!config.mock && <span role="status">{health.state.status === 'ready' ? `API reachable · ${health.state.data.version}`
                 : health.state.status === 'error' ? 'API health check failed' : 'Checking API health…'}</span>}
@@ -255,7 +258,7 @@ export default function Dashboard() {
           <section className="panel map-panel" id="workspace" aria-labelledby="map-title">
             <div className="panel-heading">
               <span className="section-icon"><MapIcon size={18} /></span>
-              <h2 id="map-title">Risk atlas</h2>
+              <h2 id="map-title">Inspection priority map</h2>
               {mapGeometry && <span className="map-dataset">{renderRealMap ? 'Delhi wards · GeoJSON' : 'Synthetic wards'}</span>}
               {wardTiles && <span className="map-dataset">Delhi wards · PMTiles</span>}
             </div>
@@ -317,7 +320,7 @@ export default function Dashboard() {
           <header className="detail-heading">
             <div>
               <h1>{page === 'inspector' ? 'Ward Inspector' : 'Inspection Brief'}</h1>
-              <p className="source-status"><strong>{config.e9 ? 'Internal Delhi · E9 API' : config.internal ? 'Internal Delhi candidate preview' : synthetic ? 'Synthetic data preview' : 'Public ward summary'}</strong>{city?.data_vintage && <span>{city.data_vintage}</span>}</p>
+              <p className="source-status"><strong>{config.e9 ? 'Authorized Delhi internal preview' : config.internal ? 'Delhi candidate preview' : synthetic ? 'Synthetic data preview' : 'Public ward summary'}</strong>{city?.data_vintage && <span>{city.data_vintage}</span>}</p>
             </div>
             <div className="view-actions">
               <a className="secondary-button" href={viewHref('map')}>Back to Overview Map</a>

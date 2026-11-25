@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react'
 import { CircleHelp, ScanLine } from 'lucide-react'
+import GroundMotionScenario from './GroundMotionScenario'
 import type { Ward } from '../api/service'
 import { overlaySettings } from '../map/overlayLayers'
 import type { MapFeature } from '../map/overlayLayers'
@@ -115,6 +116,9 @@ export default function WardInspector({ ward, meta, feature }: {
         <div><h2 id="inspector-title">{ward.ward_name}</h2><p className="muted-copy">{ward.ward_id}</p></div>
       </div>
       <WardAnalytics ward={ward} rankedCount={meta?.n_ranked} accepted={isAcceptedDelhiDataset(meta)} />
+      <div className="inspector-section scenario-section">
+        <GroundMotionScenario rate={ward.vlm_median_mm_yr} />
+      </div>
       <section className="inspector-section" aria-labelledby="feature-heading">
         <h3 id="feature-heading">Map feature evidence</h3>
         {feature ? <>

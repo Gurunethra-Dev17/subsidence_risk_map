@@ -11,7 +11,7 @@ import { config } from '../config'
 import { scoreBand, showNumber } from '../wardMetrics'
 import { loadBasemap, neutralBasemap } from './basemap'
 import type { BasemapStatus } from './basemap'
-import { addBounds, hatchId, hatchImage, selectionLayers, wardFill, wardFilter, wardLayers, wardSource } from './wardLayers'
+import { addBounds, hatchId, hatchImage, selectionLayers, unselectedDim, wardFill, wardFilter, wardLayers, wardSource } from './wardLayers'
 import MapLayers from './MapLayers'
 import { describeFeature, featureKey, overlayHitLayers, overlayKeys, overlaySettings } from './overlayLayers'
 import type { MapFeature, OverlayKey } from './overlayLayers'
@@ -314,13 +314,15 @@ export default function MapWorkspace({ geometry, wardTiles, tileWards, realMap, 
     const current = layerMap
     if (!current || !visible) return
     for (const layer of selectionLayers) current.setFilter(layer, wardFilter(selection?.id ?? null))
-    if (selection?.origin !== 'ranking' || lastFocused.current === selection) return
+    if (current.getLayer(unselectedDim)) current.setFilter(unselectedDim,
+      selection ? ['!=', ['get', 'ward_id'], selection.id] : false)
+    if (!selection || lastFocused.current === selection) return
 
     const focus = (bounds: LngLatBounds) => {
       if (bounds.isEmpty()) return false
       lastFocused.current = selection
       setFocusMiss(null)
-      current.fitBounds(bounds, { padding: 62, maxZoom: 15.5, duration: 500,
+      current.fitBounds(bounds, { padding: 78, maxZoom: 16, duration: 850,
         pitch: current.getPitch(), bearing: current.getBearing() })
       return true
     }

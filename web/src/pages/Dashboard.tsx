@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Activity, BookOpen, FileText, FlaskConical, LocateFixed, Map as MapIcon, Moon, ScanLine, Sun } from 'lucide-react'
+import { BookOpen, Expand, FileText, Map as MapIcon, Minimize2, Moon, ScanLine, Sun } from 'lucide-react'
 import { getDataService, getSyntheticWardGeometry, isSyntheticDataset } from '../api/service'
 import type { DataService, Ward } from '../api/service'
 import { c5Attribution, delhiWardCount, hasDelhiWardIds, loadDelhiWardGeometry } from '../api/delhiMap'
@@ -8,13 +8,14 @@ import Rankings from '../panels/Rankings'
 import AuthorityAccess from '../modes/AuthorityAccess'
 import type { AuthoritySession } from '../api/authority'
 import type { MapFeature } from '../map/overlayLayers'
-import { formatNumber, insufficientBand, scoreBand, scoreBands, unavailableBand } from '../wardMetrics'
+import { formatNumber, insufficientBand, rankRange, scoreBand, scoreBands, unavailableBand } from '../wardMetrics'
 import { useWorkspaceView, viewHref } from './workspaceNavigation'
 
 const MapWorkspace = lazy(() => import('../map/MapWorkspace'))
 const Evidence = lazy(() => import('./Evidence'))
 const InspectionBrief = lazy(() => import('../panels/InspectionBrief'))
 const WardInspector = lazy(() => import('../panels/WardInspector'))
+const GroundMotionScenario = lazy(() => import('../panels/GroundMotionScenario'))
 
 type Resource<T> = { status: 'loading' } | { status: 'ready'; data: T } | { status: 'error'; error: string }
 type Selection = { id: string; origin: 'map' | 'ranking' }
@@ -89,11 +90,13 @@ export default function Dashboard() {
   const isOverview = page === 'map'
   const isEvidence = page === 'methods' || page === 'validation' || page === 'limitations'
   const [mapOpened, setMapOpened] = useState(isOverview)
+  const [fullscreenMap, setFullscreenMap] = useState(false)
   const [readEvidence, setReadEvidence] = useState(page === 'validation')
   const main = useRef<HTMLElement>(null)
   const previousPage = useRef(page)
   useEffect(() => {
     if (isOverview) setMapOpened(true)
+    if (!isOverview) setFullscreenMap(false)
     if (page === 'validation') setReadEvidence(true)
     if (previousPage.current !== page) {
       previousPage.current = page
@@ -101,6 +104,19 @@ export default function Dashboard() {
       window.scrollTo(0, 0)
     }
   }, [isOverview, page])
+  useEffect(() => {
+    if (!fullscreenMap) return
+    const priorOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setFullscreenMap(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = priorOverflow
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [fullscreenMap])
 
   const meta = useResource(loadMeta)
   const health = useResource(loadHealth, !config.mock)
@@ -197,6 +213,7 @@ export default function Dashboard() {
   const fixtureMismatch = Boolean(fixtureGeometry && entries && !mapGeometry)
   const renderRealMap = realDatasetMatches && Boolean(mapGeometry || wardTiles)
   const selectedWard = entries?.find((ward) => ward.ward_id === selection?.id)
+  const selectedRankRange = selectedWard ? rankRange(selectedWard) : null
   const selectedDetails = details.state.status === 'ready' ? details.state.data : undefined
   const inspectorFeature = selectedId && mapFeature?.wardId === selectedId &&
     (mapFeature.layer === 'cells' || authority || (config.mock && mapFeature.layer === 'points')) ? mapFeature : null
@@ -214,7 +231,7 @@ export default function Dashboard() {
       <a className="skip-link" href="#main" onClick={(event) => { event.preventDefault(); main.current?.focus() }}>Skip to workspace</a>
       <header className="site-header">
         <div className="header-inner">
-          <a className="brand" href={viewHref('map')}><span className="brand-icon"><LocateFixed size={22} /></span><span>Subsidence Risk Map<small>Urban ground-motion monitoring</small></span></a>
+          <a className="brand" href={viewHref('map')}><span>Subsidence Risk Map<small>Urban ground-motion monitoring</small></span></a>
           <nav className="primary-nav" aria-label="Workspace">
             <a href={viewHref('map')} aria-current={isOverview ? 'page' : undefined}><MapIcon size={16} /> Overview Map</a>
             <a href={viewHref('inspector')} aria-current={page === 'inspector' ? 'page' : undefined}><ScanLine size={16} /> Ward Inspector</a>
@@ -232,13 +249,13 @@ export default function Dashboard() {
 
       <main id="main" ref={main} className={'container app-main' + (isOverview ? ' map-page' : '')} tabIndex={-1}>
         {authorityNotice && <div className="session-notice" role="status">{authorityNotice}</div>}
-        {(mapOpened || isOverview) && <div className="workspace-view" hidden={!isOverview}>
+        {(mapOpened || isOverview) && <div className={'workspace-view' + (fullscreenMap ? ' map-fullscreen' : '')} hidden={!isOverview}>
         <div className="workspace-heading">
           <div>
-              <div className="page-title-line"><span className="eyebrow">CITY INTELLIGENCE · DELHI PILOT</span><span className="live-chip"><i />{config.mock ? 'Demonstration' : 'Data service'}</span></div>
-              <h1><Activity size={21} /> {cityLabel} inspection atlas</h1>
+              <div className="page-title-line"><span className="eyebrow">CITY INTELLIGENCE · DELHI PILOT</span></div>
+              <h1>{cityLabel} inspection atlas</h1>
               <p className="heading-summary">A map-led view of relative ground-motion indicators and ward inspection priorities.</p>
-            <div className="source-status">{synthetic ? <FlaskConical size={14} /> : <Activity size={14} />}
+            <div className="source-status">
               <strong>{config.e9 ? 'Authorized Delhi internal preview' : config.internal ? 'Delhi candidate preview' : config.mock ? 'Synthetic data preview' : synthetic ? 'Live API · synthetic demo data' : 'Live API'}</strong>
               <span>{config.mock ? 'Fictional ward scores, boundaries and radar observations' : synthetic ? 'Fictional ward metrics and boundaries' : city?.data_vintage}</span>
               {!config.mock && <span role="status">{health.state.status === 'ready' ? `API reachable · ${health.state.data.version}`
@@ -248,7 +265,6 @@ export default function Dashboard() {
           {city && <dl className="city-totals">
             <div><dt>Wards monitored</dt><dd>{formatNumber(city.n_wards)}</dd></div>
             <div><dt>Inspection ranks</dt><dd>{formatNumber(city.n_ranked)}</dd></div>
-            <div><dt>Insufficient data</dt><dd>{formatNumber(city.n_wards - city.n_ranked)}</dd></div>
             <div title="Buildings with data divided by total buildings across all listed wards"><dt>Building coverage</dt><dd>{coverage ?? '—'}</dd></div>
           </dl>}
         </div>
@@ -257,10 +273,15 @@ export default function Dashboard() {
         <div className="workspace-grid">
           <section className="panel map-panel" id="workspace" aria-labelledby="map-title">
             <div className="panel-heading">
-              <span className="section-icon"><MapIcon size={18} /></span>
               <h2 id="map-title">Inspection priority map</h2>
               {mapGeometry && <span className="map-dataset">{renderRealMap ? 'Delhi wards · GeoJSON' : 'Synthetic wards'}</span>}
               {wardTiles && <span className="map-dataset">Delhi wards · PMTiles</span>}
+              <div className="map-heading-actions">
+                <button type="button" className="map-fullscreen-button" aria-pressed={fullscreenMap}
+                  aria-label={fullscreenMap ? 'Exit full map' : 'Open full map'} onClick={() => setFullscreenMap((value) => !value)}>
+                  {fullscreenMap ? <><Minimize2 size={16} /> <span>Minimize map</span></> : <><Expand size={16} /> <span>Full map</span></>}
+                </button>
+              </div>
             </div>
             {realSourceNotice && <p className="panel-state" role="alert">{realSourceNotice}</p>}
             {realGeoJsonError && wardTiles && <p className="panel-state" role="status">Ward GeoJSON unavailable · using configured ward PMTiles.</p>}
@@ -279,11 +300,34 @@ export default function Dashboard() {
                 </Suspense>
               )}
             </div>
+            {fullscreenMap && <aside className="fullscreen-ward-card" aria-label="Selected ward details">
+              <div className="fullscreen-ward-heading">
+                <div><span className="eyebrow">Selected ward</span>
+                  <h2>{selectedWard?.ward_name ?? (selectedId ? 'Loading ward…' : 'Choose a ward')}</h2>
+                  {selectedWard && <p>{selectedWard.ward_id} · {selectedWard.status === 'ranked' ? `Rank #${formatNumber(selectedWard.rank ?? 0)}` : 'Insufficient data'}</p>}
+                </div>
+                {selectedId && <button type="button" className="fullscreen-clear" onClick={() => setSelection(null)}>Clear</button>}
+              </div>
+              {selectedWard && <dl className="fullscreen-ward-metrics">
+                <div><dt>Inspection priority</dt><dd>{selectedWard.score == null ? 'Unavailable' : `${formatNumber(selectedWard.score)}/100`}</dd></div>
+                <div><dt>Buildings with data</dt><dd>{formatNumber(selectedWard.n_buildings_with_data)} / {formatNumber(selectedWard.n_buildings)}</dd></div>
+                {selectedRankRange && <div><dt>Rank range</dt><dd>{selectedRankRange.label}</dd></div>}
+                {selectedDetails?.vlm_median_mm_yr != null && <div><dt>Median vertical motion</dt><dd>{selectedDetails.vlm_median_mm_yr.toLocaleString('en-IN', { maximumFractionDigits: 2 })} mm/yr</dd></div>}
+              </dl>}
+              {selectedId ? <Suspense fallback={<p role="status">Loading movement scenario…</p>}>
+                <GroundMotionScenario rate={details.state.status === 'ready' ? details.state.data.vlm_median_mm_yr : null} />
+              </Suspense> : <p className="fullscreen-hint">Select a ward on the map or in Ward rankings. Its outline, rank and available movement scenario will appear here.</p>}
+              {selectedId && <div className="fullscreen-ward-links">
+                <a className="secondary-button" href={viewHref('inspector')}>Ward details</a>
+                <a className="text-button" href={viewHref('brief')}>Inspection brief</a>
+              </div>}
+            </aside>}
             <MapLegend />
             <p className="map-caption">City-relative inspection priority <a className="text-button" href={viewHref('methods')}>How to read the index</a></p>
-            {renderRealMap && <p className="map-caption">{c5Attribution}
-              {(config.internal || config.e9) && ' · Delhi ward source: Geospatial Delhi Limited (GSDL Delhi). OpenCity credit: Vaidyanathan R. Candidate bytes from the Kaggle mirror.'}
-              {config.delhiAttribution && ` · ${config.delhiAttribution}`}</p>}
+            {renderRealMap && <details className="map-attribution">
+              <summary>© OpenStreetMap contributors · Map and data sources</summary>
+              <p>{c5Attribution}{(config.internal || config.e9) && ' · Delhi ward source: Geospatial Delhi Limited (GSDL Delhi). OpenCity credit: Vaidyanathan R. Candidate bytes from the Kaggle mirror.'}{config.delhiAttribution && ` · ${config.delhiAttribution}`}</p>
+            </details>}
           </section>
 
           <aside className="sidebar" aria-label="Ward analysis">

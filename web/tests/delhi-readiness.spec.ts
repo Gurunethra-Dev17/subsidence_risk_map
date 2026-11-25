@@ -105,6 +105,7 @@ test('approved URL loads ward geometry, shows missing scores, and falls back to 
   await page.route(live + artwork + 'cells.pmtiles', (route) => route.fulfill({ status: 404 }))
   await page.goto(live)
   await expect(page.getByText('Delhi wards · GeoJSON', { exact: true })).toBeVisible()
+  await page.locator('.map-attribution summary').click()
   await expect(page.getByText(/ground-motion data: Virginia Tech dataset.*Browser test ward-source credit/)).toBeVisible()
   await expect(page.getByText('Basemap unavailable · ward data visible')).toBeVisible()
   await page.getByRole('button', { name: 'Fixture Ward 1', exact: true }).click()

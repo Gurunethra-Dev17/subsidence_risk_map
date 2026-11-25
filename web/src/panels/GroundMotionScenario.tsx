@@ -65,12 +65,16 @@ export default function GroundMotionScenario({ rate }: { rate: number | null | u
               </defs>
               <rect width="520" height="168" fill="url(#scenario-grid)" />
               <path d="M36 94 H484" className="scenario-reference" />
+              <g transform={`translate(0 ${groundY - 94})`} className="scenario-buildings" aria-hidden="true">
+                <path d="M246 94V63H294V94ZM304 94V43H362V94ZM372 94V57H418V94Z" />
+                <path d="M255 72H264V81H255ZM275 72H284V81H275ZM315 54H325V64H315ZM341 54H351V64H341ZM315 72H325V82H315ZM341 72H351V82H341ZM380 67H389V76H380ZM401 67H410V76H401Z" className="scenario-building-windows" />
+              </g>
               <path d={`M36 ${groundY} C150 ${groundY + 3} 330 ${groundY - 2} 484 ${groundY}`} className="scenario-ground" />
               <path d={`M106 94 V${groundY}`} className="scenario-measure" />
               <circle cx="106" cy="94" r="4" className="scenario-reference-dot" />
               <circle cx="106" cy={groundY} r="5" className="scenario-ground-dot" />
               <text x="38" y="25" className="scenario-axis-label">Reference position</text>
-              <text x="38" y="154" className="scenario-axis-label">Illustrative ground position</text>
+              <text x="38" y="154" className="scenario-axis-label">Illustrative ground and building position</text>
               <text x="418" y="25" className="scenario-axis-label">{years.toFixed(1)} years</text>
             </svg>
           </div>
@@ -95,7 +99,7 @@ export default function GroundMotionScenario({ rate }: { rate: number | null | u
             <button type="button" className="text-button scenario-reset" onClick={reset}><RotateCcw size={14} /> Reset</button>
             <span>Vertical exaggeration: 10× · schematic</span>
           </div>
-          <p className="scenario-caveat">Uses the ward’s available signed median vertical-motion rate × elapsed years. Negative is downward; positive is upward. Constant-rate illustration only—not a forecast, collapse prediction, or building-specific movement estimate.</p>
+          <p className="scenario-caveat">Uses the ward’s signed median vertical-motion rate × elapsed years. The generic building silhouettes move with the schematic ground line; they are not measured buildings. Negative is downward; positive is upward. Constant-rate illustration only—not a forecast, collapse prediction, or building-specific movement estimate.</p>
         </>
       )}
     </section>

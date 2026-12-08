@@ -272,6 +272,13 @@ select:focus-visible { border-color: var(--focus); }
   .map-fullscreen .map-attribution { right: .5rem; bottom: 2.2rem; width: min(240px, 45%); font-size: .65rem; }
 }
 
+@media (min-width: 901px) and (min-height: 660px) {
+  body:has(.map-page) { height: 100dvh; overflow: hidden; }
+  #root:has(.map-page) { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
+  #root:has(.map-page) > .map-page { height: auto; min-height: 0; flex: 1 1 auto; }
+  .map-page > .workspace-view { min-height: 0; flex: 1 1 auto; }
+}
+
 :root[data-appearance="light"] .site-header { background: #fff; color: #18334c; }
 :root[data-appearance="light"] .brand small { color: #566d83; }
 :root[data-appearance="light"] .header-button { color: #294760; border-color: #bacbd9; }

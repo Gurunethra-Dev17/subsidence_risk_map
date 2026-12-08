@@ -1,0 +1,132 @@
+{
+  "report_type": "D7 literature hotspot comparison",
+  "generated_utc": "2026-11-24T14:55:47Z",
+  "status": "completed_with_approximate_reference_points",
+  "methodology": {
+    "spatial_assignment": "Strict point-within exactly one supplied EPSG:4326 ward polygon; multiple intersections are ambiguous; no nearest-ward fallback.",
+    "rank_source": "Finalized D3 ward_index.csv; unchanged score-descending, ward_id-ascending ranks.",
+    "percentile": "100 * (245 - rank) / (245 - 1); rank 1 is highest priority.",
+    "priority_bands": {
+      "top_10_percent": "ranks 1-25",
+      "ranks_11_to_top_25_percent": "ranks 26-62",
+      "remaining_ranked": "ranks 63-245",
+      "unranked": "no rank"
+    },
+    "priority_bands_are": "Descriptive analytical convention for this report, not a frozen C3 requirement."
+  },
+  "denominators": {
+    "total_literature_hotspot_records": 1,
+    "with_usable_coordinates": 1,
+    "unambiguously_assigned_to_wards": 1,
+    "outside_supplied_ward_coverage": 0,
+    "boundary_or_multiple_ward_ambiguous": 0,
+    "assigned_to_ranked_wards": 1,
+    "assigned_to_unranked_wards": 0,
+    "included_in_rank_comparison": 1,
+    "unique_assigned_wards": 1,
+    "hotspot_records_per_priority_band": {
+      "top_10_percent": 1,
+      "ranks_11_to_top_25_percent": 0,
+      "remaining_ranked": 0,
+      "unranked": 0,
+      "not_comparable": 0
+    },
+    "unique_wards_per_priority_band": {
+      "top_10_percent": 1,
+      "ranks_11_to_top_25_percent": 0,
+      "remaining_ranked": 0,
+      "unranked": 0,
+      "not_comparable": 0
+    }
+  },
+  "ranking": {
+    "total": 250,
+    "ranked": 245,
+    "unranked": 5
+  },
+  "literature_sources": [
+    {
+      "hotspot_id": "h1",
+      "name": "h1",
+      "literature_title": null,
+      "authors": null,
+      "publication_year": null,
+      "doi": null,
+      "source_url": "https://example.org/study",
+      "source_location_detail": null,
+      "observation_period": null,
+      "deformation_magnitude": null,
+      "latitude": 0.5,
+      "longitude": 0.5,
+      "coordinate_status": "approximate_locality_reference",
+      "coordinate_source": "Synthetic test point",
+      "coordinate_uncertainty": null
+    }
+  ],
+  "limitations": [
+    "All four coordinates are legacy approximate locality/city references; the coordinate derivations are undocumented and are not exact literature-published hotspot points.",
+    "Nature article pages did not fully load in the research browser; indexed article text and the Cambridge repository record support the cited author lists, periods and area-level rates, but the legacy coordinate derivation is undocumented and no exact hotspot-point coordinate was verified.",
+    "A ward assignment identifies only the ward containing an approximate reference point, not the spatial extent of a literature hotspot.",
+    "Faridabad/Ghaziabad points outside supplied ward coverage are not thereby proven outside the Delhi administrative boundary.",
+    "Literature observation periods and spatial scales differ; this very small, nonrepresentative sample cannot validate or invalidate the index or establish causation.",
+    "Rank uncertainty is represented by D4 intervals; hotspot agreement is supplementary literature consistency, not independent building-level ground truth or collapse prediction."
+  ],
+  "preliminary_comparison": {
+    "status": "not_supplied",
+    "records": []
+  },
+  "inputs": {
+    "wards": {
+      "path": "C:\\Users\\Rohithkumar\\Documents\\projects\\subsidence_risk_map\\.pytest-tmp\\d7-full\\test_valid_hotspot_in_ranked_w0\\wards.geojson",
+      "sha256": "786212202fc10651cbb22244adf90b772adfe2f87594f56ff9927babb15dcd36"
+    },
+    "pack_manifest": {
+      "path": "C:\\Users\\Rohithkumar\\Documents\\projects\\subsidence_risk_map\\.pytest-tmp\\d7-full\\test_valid_hotspot_in_ranked_w0\\PACK_MANIFEST.json",
+      "sha256": "7e9d6b39e319b2df5c2d7030fd048c1cb9ad60dec790568fa58c6ba24f3b73ea"
+    },
+    "d3_ward_index": {
+      "path": "C:\\Users\\Rohithkumar\\Documents\\projects\\subsidence_risk_map\\.pytest-tmp\\d7-full\\test_valid_hotspot_in_ranked_w0\\ward_index.csv",
+      "sha256": "eab7d34892f8850d3d18f27dc815b5c6b511b7299b0d73499b09905f48703ec5"
+    },
+    "d3_qa": {
+      "path": "C:\\Users\\Rohithkumar\\Documents\\projects\\subsidence_risk_map\\.pytest-tmp\\d7-full\\test_valid_hotspot_in_ranked_w0\\d3_qa.json",
+      "sha256": "d14f5cae37c7fb0b225d0b9636e1d339c86f8fbbe6501f4acefb99d01ca9ec8a"
+    },
+    "d4_sensitivity": {
+      "path": "C:\\Users\\Rohithkumar\\Documents\\projects\\subsidence_risk_map\\.pytest-tmp\\d7-full\\test_valid_hotspot_in_ranked_w0\\ward_sensitivity.csv",
+      "sha256": "0ad72d928da010cf58a345caff5fff5433baf7a747ac4b5946fabf3f9b129093"
+    },
+    "d4_qa": {
+      "path": "C:\\Users\\Rohithkumar\\Documents\\projects\\subsidence_risk_map\\.pytest-tmp\\d7-full\\test_valid_hotspot_in_ranked_w0\\d4_qa.json",
+      "sha256": "eddf2f697331d2d867b434ee82ac73e4a1178935a8e3682af820962669626f95"
+    },
+    "config": {
+      "path": "C:\\Users\\Rohithkumar\\Documents\\projects\\subsidence_risk_map\\.pytest-tmp\\d7-full\\test_valid_hotspot_in_ranked_w0\\delhi.yaml",
+      "sha256": "afb9179488afe3ca956eef64626f7821c0ceb21c1a21de5ac0493e8b4c41a887"
+    },
+    "integration_manifest": {
+      "path": "C:\\Users\\Rohithkumar\\Documents\\projects\\subsidence_risk_map\\.pytest-tmp\\d7-full\\test_valid_hotspot_in_ranked_w0\\integration_manifest.json",
+      "sha256": "cc90650c10ac22389bc000efdf48a3b5716eb2561e2178088d831e9e8594d43d"
+    },
+    "hotspot_records": {
+      "path": "C:\\Users\\Rohithkumar\\Documents\\projects\\subsidence_risk_map\\.pytest-tmp\\d7-full\\test_valid_hotspot_in_ranked_w0\\hotspots.json",
+      "sha256": "b1e6313e1c9496f5d8208babbc5b362db920f8766602b91fb43d81da3050807e"
+    }
+  },
+  "outputs": {
+    "hotspots.json": {
+      "path": "C:\\Users\\Rohithkumar\\Documents\\projects\\subsidence_risk_map\\.pytest-tmp\\d7-full\\test_valid_hotspot_in_ranked_w0\\d7\\hotspots.json",
+      "sha256": "7fffc290d9a941c34bf91ff30af3b5938c4e2f066158415956567514bac89a7a"
+    },
+    "hotspot_comparison.csv": {
+      "path": "C:\\Users\\Rohithkumar\\Documents\\projects\\subsidence_risk_map\\.pytest-tmp\\d7-full\\test_valid_hotspot_in_ranked_w0\\d7\\hotspot_comparison.csv",
+      "sha256": "325078c6866ecb92a0ec3c5d10717c707c65a12b66f8dd46ac211cdd8745b828"
+    },
+    "d7_qa.json": {
+      "path": "C:\\Users\\Rohithkumar\\Documents\\projects\\subsidence_risk_map\\.pytest-tmp\\d7-full\\test_valid_hotspot_in_ranked_w0\\d7\\d7_qa.json",
+      "sha256": "05cc7559780fc2a57975f9f681fd421a1e125ea58d5e145df8cae83dffa224d5",
+      "sha256_scope": "canonical QA content excluding outputs (avoids recursive self-hash)"
+    }
+  },
+  "internal_use_only": true
+}

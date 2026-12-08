@@ -1,0 +1,4 @@
+ward_id,ward_name,status,n_buildings,n_buildings_with_data,coverage_pct,share_sinking_gt4,vlm_median_mm_yr,beta_p90_horizon,beta_p90_ratio_horizon,gw_stage_pct,gw_category,score,rank,flags,histogram
+w1,Synthetic North,ranked,10,8,80,0.25,-4.5,0.002,1/500,75,safe,80,1,[],"{""bin_edges"":[0,1],""counts"":[8]}"
+w2,Synthetic South,ranked,10,7,70,0.1,-2.0,0.001,1/1000,,,50,2,['groundwater_missing'],
+w3,Synthetic Low Coverage,insufficient_data,10,2,20,,,,,,,,,['low_coverage'],

@@ -1,0 +1,86 @@
+{
+  "contract": "C2@1.0",
+  "meta": {
+    "city": "delhi",
+    "data_vintage": "synthetic-pack-v1",
+    "generated_utc": "2026-11-24T12:00:00Z",
+    "engine_version": "synthetic-engine",
+    "params": {
+      "coverage_min": 0.5,
+      "pair_min_m": 80,
+      "pair_max_m": 120
+    },
+    "weights": {
+      "i1": 0.3,
+      "i2": 0.35,
+      "i3": 0.2,
+      "i4": 0.15
+    },
+    "n_wards": 3,
+    "n_ranked": 2
+  },
+  "wards": [
+    {
+      "ward_id": "w1",
+      "ward_name": "Synthetic One",
+      "status": "ranked",
+      "n_buildings": 10,
+      "n_buildings_with_data": 8,
+      "coverage_pct": 80.0,
+      "share_sinking_gt4": 0.2,
+      "vlm_median_mm_yr": -3.0,
+      "beta_p90_horizon": 0.001,
+      "beta_p90_ratio_horizon": "1/1000",
+      "gw_stage_pct": 60.0,
+      "gw_category": "safe",
+      "score": 90.0,
+      "rank": 1,
+      "rank_p05": 1,
+      "rank_p95": 2,
+      "flags": [],
+      "histogram": null
+    },
+    {
+      "ward_id": "w2",
+      "ward_name": "Synthetic Two",
+      "status": "ranked",
+      "n_buildings": 10,
+      "n_buildings_with_data": 7,
+      "coverage_pct": 70.0,
+      "share_sinking_gt4": 0.2,
+      "vlm_median_mm_yr": -3.0,
+      "beta_p90_horizon": 0.001,
+      "beta_p90_ratio_horizon": "1/1000",
+      "gw_stage_pct": 60.0,
+      "gw_category": "safe",
+      "score": 70.0,
+      "rank": 2,
+      "rank_p05": 1,
+      "rank_p95": 2,
+      "flags": [],
+      "histogram": null
+    },
+    {
+      "ward_id": "w3",
+      "ward_name": "Synthetic Three",
+      "status": "insufficient_data",
+      "n_buildings": 10,
+      "n_buildings_with_data": 4,
+      "coverage_pct": 40.0,
+      "share_sinking_gt4": 0.2,
+      "vlm_median_mm_yr": -3.0,
+      "beta_p90_horizon": null,
+      "beta_p90_ratio_horizon": null,
+      "gw_stage_pct": 60.0,
+      "gw_category": "safe",
+      "score": null,
+      "rank": null,
+      "rank_p05": null,
+      "rank_p95": null,
+      "flags": [
+        "low_coverage"
+      ],
+      "histogram": null
+    }
+  ]
+}

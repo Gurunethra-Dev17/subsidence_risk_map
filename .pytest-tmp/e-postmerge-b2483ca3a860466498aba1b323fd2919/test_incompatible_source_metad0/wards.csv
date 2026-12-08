@@ -1,0 +1,4 @@
+n_buildings,flags,histogram,share_sinking_gt4,vlm_median_mm_yr,beta_p90_horizon,beta_p90_ratio_horizon,gw_stage_pct,gw_category,ward_id,ward_name,status,n_buildings_with_data,coverage_pct,score,rank
+10,[],,0.2,-3.0,0.001,1/1000,60,safe,w1,Synthetic One,ranked,8,80,90,1
+10,[],,0.2,-3.0,0.001,1/1000,60,safe,w2,Synthetic Two,ranked,7,70,70,2
+10,['low_coverage'],,0.2,-3.0,,,60,safe,w3,Synthetic Three,insufficient_data,4,40,,

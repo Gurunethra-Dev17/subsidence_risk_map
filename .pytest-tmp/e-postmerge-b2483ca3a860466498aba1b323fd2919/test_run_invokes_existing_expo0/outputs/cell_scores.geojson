@@ -1,0 +1,87 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "c1",
+        "ward_id": "w1",
+        "n_buildings": 4,
+        "suppressed": true,
+        "vlm_median_mm_yr": null,
+        "beta_p90_horizon": null,
+        "share_sinking_gt4": null,
+        "cell_score": null,
+        "cell_rank_in_ward": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "c2",
+        "ward_id": "w1",
+        "n_buildings": 6,
+        "suppressed": false,
+        "vlm_median_mm_yr": -2.5,
+        "beta_p90_horizon": 0.001,
+        "share_sinking_gt4": 0.2,
+        "cell_score": 55.0,
+        "cell_rank_in_ward": 1
+      }
+    }
+  ]
+}

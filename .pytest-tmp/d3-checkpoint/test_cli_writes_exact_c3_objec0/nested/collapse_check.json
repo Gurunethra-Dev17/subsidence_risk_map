@@ -1,0 +1,7 @@
+{
+  "n_incidents_total": 1,
+  "n_in_city": 1,
+  "by_published_risk": {},
+  "by_rank_band": {},
+  "note": "Filtered by source city label 'Delhi'; n_in_city is label-based, not spatially confirmed. Coordinate QA for in-city rows: 1 valid, 0 missing, 0 invalid. Incident totals count CSV data rows, and in-city totals use the source city label; differences from externally reported source counts are not reconciled without input provenance. Numeric coordinate validity does not verify location provenance; spatial comparisons remain unresolved unless the operator explicitly attests that coordinates were independently verified. No geocoding or location inference is performed. Published-risk comparison was not performed because coordinate provenance was not attested; 1 valid-coordinate rows remain unevaluated. Rank-band comparison was not performed because coordinate provenance was not attested; 1 valid-coordinate rows remain unevaluated. Any risk overlay is a spatial association, not a building-level match or causal validation. This descriptive cross-check supports no statistical claim, and collapse causes are not attributed to subsidence."
+}

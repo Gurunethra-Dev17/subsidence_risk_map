@@ -1,0 +1,8 @@
+{
+"type": "FeatureCollection",
+"name": "wards",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "ward_id": "1", "ward_name": "Ward 1" }, "geometry": { "type": "Polygon", "coordinates": [ [ [ 70.511345705585157, 0.0 ], [ 70.511345705579629, 0.00009019376924 ], [ 70.511256115607281, 0.000090193758094 ], [ 70.511256115612809, 0.0 ], [ 70.511345705585157, 0.0 ] ] ] } }
+]
+}

@@ -1,0 +1,1 @@
+{"contract": "C0@2.0", "pack_version": "synthetic-1.0.0", "created_utc": "2026-01-01T00:00:00Z", "city": "synthetic", "crs_storage": "EPSG:4326", "files": [{"name": "buildings.parquet", "sha256": "321ca75e824f30d82450b0b27bc6e8ad0266f3b954faa11bd9ae5dbc1753e4f8", "rows": 2}], "sources": [], "attribution": [], "notes": []}

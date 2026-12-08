@@ -1,0 +1,91 @@
+{
+  "contract": "C3@1.0",
+  "generated_utc": "2026-11-24T12:00:00Z",
+  "vt_consistency": {
+    "n_buildings": 0,
+    "spearman_rho": null,
+    "labels": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "confusion_matrix": [],
+    "note": "Consistency with published categories, not independent ground truth. Not supplied; comparison was not performed. Zero here means no records were processed, not a zero result. Robustness comparisons were not supplied."
+  },
+  "collapse_check": {
+    "n_incidents_total": 0,
+    "n_in_city": 0,
+    "by_published_risk": {},
+    "by_rank_band": {},
+    "note": "Very small n. No statistical claim. Collapse causes are not attributed to subsidence. Not supplied; comparison was not performed. Zero here means no records were processed; no validation is implied."
+  },
+  "hotspot_check": [
+    {
+      "name": "Example",
+      "source": "Study",
+      "ward_id": "w1",
+      "rank": 1,
+      "percentile": 100
+    },
+    {
+      "name": "Outside",
+      "source": "Study",
+      "ward_id": null,
+      "rank": null,
+      "percentile": null
+    }
+  ],
+  "robustness": {
+    "kendall_tau_weights_mean": null,
+    "rank_range_width_median": null,
+    "radius_variants": []
+  },
+  "fresh_data_check": {
+    "status": "not_run",
+    "note": "Filled by E7 output if the refresh pipeline ran: dates, area, pattern and sign agreement. Not supplied; comparison was not performed."
+  },
+  "figures": [
+    {
+      "id": "ward_score_distribution",
+      "path": "figures-supplemental/ward_score_distribution.png",
+      "caption": "Synthetic-Test-City ranked-ward scores; no validation comparison."
+    },
+    {
+      "id": "top_priority_ward_ranges",
+      "path": "figures-supplemental/top_priority_ward_ranges.png",
+      "caption": "Synthetic-Test-City top 15 ward ranks with D4 ranges; descriptive priority, not collapse probability."
+    },
+    {
+      "id": "ward_rank_ranges",
+      "path": "figures-supplemental/ward_rank_ranges.png",
+      "caption": "Synthetic-Test-City rank intervals copied from sensitivity input."
+    },
+    {
+      "id": "sensitivity_rank_range_width",
+      "path": "figures-supplemental/sensitivity_rank_range_width.png",
+      "caption": "Synthetic-Test-City distribution of rank-range widths in sensitivity CSV."
+    },
+    {
+      "id": "weight_perturbation_rank_stability",
+      "path": "figures-supplemental/weight_perturbation_rank_stability.png",
+      "caption": "Synthetic-Test-City D4 Kendall tau summary across supplied weight perturbations; not an independent validation metric."
+    },
+    {
+      "id": "a7_radius_pair_sensitivity",
+      "path": "figures-supplemental/a7_radius_pair_sensitivity.png",
+      "caption": "Synthetic-Test-City D4 rank correlations for nine A7 variants; 50 m variants are unavailable because no wards ranked. Parameter hashes differ from baseline C1 where recorded."
+    },
+    {
+      "id": "c1_metric_availability",
+      "path": "figures-supplemental/c1_metric_availability.png",
+      "caption": "Synthetic-Test-City C1 available and null metric counts; unavailable values are not treated as zero."
+    },
+    {
+      "id": "literature_hotspot_reference_ranks",
+      "path": "figures-supplemental/literature_hotspot_reference_ranks.png",
+      "caption": "Synthetic-Test-City: approximate reference points only; two of four records have ward ranks. This is supplementary literature consistency, not independent validation."
+    }
+  ]
+}

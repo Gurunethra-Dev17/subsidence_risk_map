@@ -1,0 +1,16 @@
+{
+  "n_all_coordinates_invalid": 0,
+  "n_all_coordinates_missing": 0,
+  "n_all_coordinates_valid": 1,
+  "n_in_city_by_source_label": 1,
+  "n_in_city_coordinates_invalid": 0,
+  "n_in_city_coordinates_missing": 0,
+  "n_in_city_coordinates_valid": 1,
+  "n_incidents_total": 1,
+  "rank_band_assigned_locations": 0,
+  "rank_band_unresolved_valid_coordinate_locations": 1,
+  "rank_comparison_status": "not_performed_coordinates_not_independently_verified",
+  "risk_assigned_locations": 0,
+  "risk_comparison_status": "not_performed_coordinates_not_independently_verified",
+  "risk_unresolved_valid_coordinate_locations": 1
+}

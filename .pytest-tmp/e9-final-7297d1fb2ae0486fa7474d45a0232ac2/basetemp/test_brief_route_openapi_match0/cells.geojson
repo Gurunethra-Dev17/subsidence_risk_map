@@ -1,0 +1,1 @@
+{"type": "FeatureCollection", "features": [{"type": "Feature", "geometry": null, "properties": {"cell_id": "cell-A", "ward_id": "ward-test-01", "n_buildings": 8, "suppressed": false, "vlm_median_mm_yr": -2.1, "beta_p90_horizon": 0.0015, "share_sinking_gt4": 0.25, "cell_score": 64.0, "cell_rank_in_ward": 1}}]}

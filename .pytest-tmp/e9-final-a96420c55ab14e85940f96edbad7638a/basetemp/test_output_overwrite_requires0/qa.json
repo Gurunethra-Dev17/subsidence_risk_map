@@ -1,0 +1,82 @@
+{
+  "project": "Delhi Groundwater Context D2",
+  "contract": "C0@1.0 attributes; D2 output for D3 consumption",
+  "assessment_source": {
+    "path": "C:\\Users\\Rohithkumar\\Documents\\projects\\subsidence_risk_map\\.pytest-tmp\\e9-final-a96420c55ab14e85940f96edbad7638a\\basetemp\\test_output_overwrite_requires0\\assessment.csv",
+    "sha256": "adc11c0c359b8351c3ca82593e0404d05ac0e1ab469d29124900a9eeea894278",
+    "rows": 34,
+    "category_counts": {
+      "safe": 7,
+      "semi critical": 6,
+      "critical": 11,
+      "overexploited": 10
+    },
+    "expected_category_counts": {
+      "safe": 7,
+      "semi critical": 6,
+      "critical": 11,
+      "overexploited": 10
+    },
+    "category_counts_match": true,
+    "missing_key_or_stage_or_area": 0,
+    "stage_range_pct": [
+      0.0,
+      33.0
+    ],
+    "report_pdf": null,
+    "report_title": "Dynamic Ground Water Resources of NCT Delhi, 2025",
+    "source_table": "Annexure VI, Assessment Unit Wise Report (Attribute Table)",
+    "source_pages": [
+      79,
+      80
+    ]
+  },
+  "inputs": {
+    "assessment_csv": {
+      "path": "C:\\Users\\Rohithkumar\\Documents\\projects\\subsidence_risk_map\\.pytest-tmp\\e9-final-a96420c55ab14e85940f96edbad7638a\\basetemp\\test_output_overwrite_requires0\\assessment.csv",
+      "size_bytes": 1439,
+      "sha256": "adc11c0c359b8351c3ca82593e0404d05ac0e1ab469d29124900a9eeea894278"
+    },
+    "ward_geojson": {
+      "path": "C:\\Users\\Rohithkumar\\Documents\\projects\\subsidence_risk_map\\.pytest-tmp\\e9-final-a96420c55ab14e85940f96edbad7638a\\basetemp\\test_output_overwrite_requires0\\wards.geojson",
+      "size_bytes": 461,
+      "sha256": "4a110be0ff10acf6d489c3c8d0241e8c7e958541c5ae47047fbfd4b25416ac05"
+    }
+  },
+  "ward_output": {
+    "path": "C:\\Users\\Rohithkumar\\Documents\\projects\\subsidence_risk_map\\.pytest-tmp\\e9-final-a96420c55ab14e85940f96edbad7638a\\basetemp\\test_output_overwrite_requires0\\context.csv",
+    "rows": 1,
+    "unique_ward_ids": 1,
+    "stage_values_available": 0,
+    "stage_values_unavailable": 1,
+    "stage_and_category_are_null": true,
+    "schema": {
+      "ward_id": "string",
+      "ward_name": "string",
+      "gw_stage_pct": "nullable",
+      "gw_category": "nullable",
+      "gw_coverage_pct": "nullable",
+      "gw_stage_coverage_pct": "nullable",
+      "gw_assessment_units": "nullable"
+    }
+  },
+  "boundary_method": "No proxy assigned to authoritative groundwater_context.csv because matching CGWB assessment-unit boundaries are unverified.",
+  "proxy_boundary_audit": {
+    "available": false,
+    "status": "unavailable",
+    "note": "No verified CGWB assessment-unit boundary input was supplied."
+  },
+  "d3_compatibility": {
+    "gw_stage_pct": "null for all wards; D3 should use documented missing-I4 fallback and renormalize available weights",
+    "missing_flag": "D1/D3 should retain groundwater_missing where applicable",
+    "proxy_estimates_in_authoritative_file": false
+  },
+  "limitations": [
+    "CGWB table attributes are verified, but corresponding assessment-unit boundary polygons are not.",
+    "Survey of India subdistrict geometry is a provisional proxy; name agreement does not establish boundary equivalence.",
+    "The proxy contains one CGWB/proxy district mismatch and five greater-than-10-percent reported-area differences.",
+    "No official assessment-unit polygons were fabricated or substituted.",
+    "Exploratory proxy estimates, if generated, are not authoritative D3 input."
+  ],
+  "internal_use_restriction": "Internal prototype only; ward-source licence remains unresolved."
+}

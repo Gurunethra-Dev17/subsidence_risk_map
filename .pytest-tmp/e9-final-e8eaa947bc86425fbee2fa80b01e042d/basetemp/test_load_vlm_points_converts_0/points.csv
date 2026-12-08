@@ -1,0 +1,4 @@
+pt_id,lon,lat,vlm,source
+inside-1,77.0,28.6,-1.0,vt-in-v2
+edge-1,77.1,28.7,0.2,vt-in-v2
+outside-1,78.0,28.6,-2.0,vt-in-v2

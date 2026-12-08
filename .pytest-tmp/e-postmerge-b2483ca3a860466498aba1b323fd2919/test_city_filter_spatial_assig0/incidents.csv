@@ -1,0 +1,4 @@
+incident_id,lon,lat,city,date,note
+i-1,0.5,0.5,Delhi,2025-01-01,
+i-2,2,2,Delhi,2025-01-01,
+i-3,0.5,0.5,Other,2025-01-01,

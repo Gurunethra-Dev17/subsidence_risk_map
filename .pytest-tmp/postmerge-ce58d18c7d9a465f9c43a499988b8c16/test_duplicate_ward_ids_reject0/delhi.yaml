@@ -1,0 +1,10 @@
+contract: C6@1.0
+city: delhi
+display_name: Delhi
+utm_epsg: 32643
+bbox: [76.84, 28.40, 77.35, 28.89]
+seed: 42
+paths: {pack_dir: data/pack, out_dir: out/delhi}
+params: {coverage_min: 0.5}
+weights: {i1: 0.3, i2: 0.35, i3: 0.2, i4: 0.15}
+mode: public

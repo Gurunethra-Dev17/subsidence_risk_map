@@ -1,0 +1,13 @@
+{
+  "n_buildings": 0,
+  "spearman_rho": null,
+  "labels": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+  ],
+  "confusion_matrix": [],
+  "note": "Consistency with published categories, not independent ground truth. Unavailable: no complete paired non-null comparison values were available; no correlation or confusion matrix was computed. Strict WKB equality is a conservative matching rule, not proof of source identity; overlap and proximity methods were not adopted without an agreed rule."
+}

@@ -1,0 +1,139 @@
+{
+  "report_type": "D8 integration provenance",
+  "generated_utc": "2026-11-24T13:28:51Z",
+  "readiness_status": "ready",
+  "source_inputs": {
+    "wards_csv": {
+      "path": "C:\\Users\\Rohithkumar\\Documents\\projects\\subsidence_risk_map\\.pytest-tmp\\d4-final\\test_run_invokes_existing_expo0\\wards.csv",
+      "size_bytes": 429,
+      "sha256": "f930764fb43fa5313079b3b489a480d7f99e67179d55d97355381e5880c5879b"
+    },
+    "sensitivity_csv": {
+      "path": "C:\\Users\\Rohithkumar\\Documents\\projects\\subsidence_risk_map\\.pytest-tmp\\d4-final\\test_run_invokes_existing_expo0\\sensitivity.csv",
+      "size_bytes": 49,
+      "sha256": "8a464c8026224cd83c76e0a849b682680fff262cb439663f2ad6dac98cfd0840"
+    },
+    "meta_json": {
+      "path": "C:\\Users\\Rohithkumar\\Documents\\projects\\subsidence_risk_map\\.pytest-tmp\\d4-final\\test_run_invokes_existing_expo0\\meta.json",
+      "size_bytes": 221,
+      "sha256": "7c8a14e17f4d9040f6f7acbea97728ab4cfac81abfa59b90c81f8b483e43009d"
+    },
+    "cells_csv": {
+      "path": "C:\\Users\\Rohithkumar\\Documents\\projects\\subsidence_risk_map\\.pytest-tmp\\d4-final\\test_run_invokes_existing_expo0\\cells.csv",
+      "size_bytes": 175,
+      "sha256": "0e7fcd6e9950c83de61a537d6966f698cf990edbebd0b8d706a71bbcba0b76d5"
+    },
+    "geometry_geojson": {
+      "path": "C:\\Users\\Rohithkumar\\Documents\\projects\\subsidence_risk_map\\.pytest-tmp\\d4-final\\test_run_invokes_existing_expo0\\cells.geojson",
+      "size_bytes": 335,
+      "sha256": "c04685b68be67fffce4ea3ece8990f7697bd1aff50e72cfcdc5af794d5d094bf"
+    },
+    "ward_geometry_geojson": {
+      "path": "C:\\Users\\Rohithkumar\\Documents\\projects\\subsidence_risk_map\\.pytest-tmp\\d4-final\\test_run_invokes_existing_expo0\\wards.geojson",
+      "size_bytes": 259,
+      "sha256": "4e0ca5a282b2e9b7521ede0588f3ed19d591477957b2c196e27258afab1a42b2"
+    }
+  },
+  "readiness_checks": [
+    {
+      "name": "ward_rank_contiguity",
+      "status": "passed",
+      "message": "Ranked ward ranks are unique and contiguous"
+    },
+    {
+      "name": "cell_geometry_ids",
+      "status": "passed",
+      "message": "All 2 cell IDs match supplied geometry"
+    },
+    {
+      "name": "ward_geometry_ids",
+      "status": "passed",
+      "message": "All 3 ward IDs match supplied geometry"
+    },
+    {
+      "name": "c2_input_contract",
+      "status": "passed",
+      "message": "Ward and sensitivity inputs satisfy the frozen C2 schema and H3 rules"
+    },
+    {
+      "name": "cell_input_contract",
+      "status": "passed",
+      "message": "Cell CSV and supplied geometry satisfy the frozen C2 schema and suppression rules"
+    },
+    {
+      "name": "d6_fragment_not_supplied",
+      "status": "warning",
+      "message": "No D6 collapse_check fragment was supplied; C3 will explicitly report that comparison as unavailable."
+    },
+    {
+      "name": "validation_comparisons_not_supplied",
+      "status": "warning",
+      "message": "No validation sections were supplied; unavailable C3 comparisons will retain explanatory notes."
+    },
+    {
+      "name": "c3_input_contract",
+      "status": "passed",
+      "message": "Validation inputs satisfy the frozen C3 schema and note requirements"
+    },
+    {
+      "name": "source_manifest_not_supplied",
+      "status": "warning",
+      "message": "No integration manifest was supplied; candidate C1/C6 provenance was not checked."
+    },
+    {
+      "name": "upstream_lineage_missing",
+      "status": "warning",
+      "message": "Intermediate files do not prove which C1 hash produced their values."
+    }
+  ],
+  "outputs": [
+    {
+      "path": "C:\\Users\\Rohithkumar\\Documents\\projects\\subsidence_risk_map\\.pytest-tmp\\d4-final\\test_run_invokes_existing_expo0\\outputs\\ward_summary.json",
+      "size_bytes": 2082,
+      "sha256": "79ef961654d08c45c94856e05c0acfec8371c770695f28c60fdf928665fa95a1"
+    },
+    {
+      "path": "C:\\Users\\Rohithkumar\\Documents\\projects\\subsidence_risk_map\\.pytest-tmp\\d4-final\\test_run_invokes_existing_expo0\\outputs\\cell_scores.geojson",
+      "size_bytes": 1661,
+      "sha256": "9788bdf9cbcc99fc2958838772b167b4d608f84b045330e95571c90b1b68c196"
+    },
+    {
+      "path": "C:\\Users\\Rohithkumar\\Documents\\projects\\subsidence_risk_map\\.pytest-tmp\\d4-final\\test_run_invokes_existing_expo0\\outputs\\validation_summary.json",
+      "size_bytes": 1636,
+      "sha256": "afb7f81703e4f629d3e0a70c71a99642305cc3be242783bc816d6b2c84713671"
+    },
+    {
+      "path": "C:\\Users\\Rohithkumar\\Documents\\projects\\subsidence_risk_map\\.pytest-tmp\\d4-final\\test_run_invokes_existing_expo0\\outputs\\figures\\ward_rank_ranges.png",
+      "size_bytes": 22174,
+      "sha256": "acaf1090e69dc13d9b72f2b1a77d2ddb5d005b62bc6728a7eb8fad5a7783f6b7"
+    },
+    {
+      "path": "C:\\Users\\Rohithkumar\\Documents\\projects\\subsidence_risk_map\\.pytest-tmp\\d4-final\\test_run_invokes_existing_expo0\\outputs\\figures\\ward_score_distribution.png",
+      "size_bytes": 20845,
+      "sha256": "bc603a5a73e68aae20018c1cc380ef36895b6004ebde3e205d62e124d6478a7a"
+    }
+  ],
+  "warnings": [
+    {
+      "code": "d6_fragment_not_supplied",
+      "message": "No D6 collapse_check fragment was supplied; C3 will explicitly report that comparison as unavailable."
+    },
+    {
+      "code": "validation_comparisons_not_supplied",
+      "message": "No validation sections were supplied; unavailable C3 comparisons will retain explanatory notes."
+    },
+    {
+      "code": "source_manifest_not_supplied",
+      "message": "No integration manifest was supplied; candidate C1/C6 provenance was not checked."
+    },
+    {
+      "code": "upstream_lineage_missing",
+      "message": "Intermediate files do not prove which C1 hash produced their values."
+    }
+  ],
+  "limitations": [
+    "This checker validates handoff and contract readiness; it does not perform D1-D7 scientific computations.",
+    "A passing synthetic check demonstrates wiring only and is not real-data validation."
+  ],
+  "h3_contract_checks": "PASS: existing D8 builder validated C2/C3 schemas, ranks, rank ranges, cell IDs, geometry and suppression before writing."
+}

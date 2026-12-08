@@ -1,0 +1,95 @@
+{
+  "contract": "C2@1.0",
+  "meta": {
+    "city": "synthetic-test-city",
+    "data_vintage": "synthetic fixture",
+    "generated_utc": "2026-11-24T12:00:00Z",
+    "engine_version": "synthetic",
+    "params": {
+      "coverage_min": 0.5,
+      "horizon_years": 10
+    },
+    "weights": {
+      "i1": 0.3,
+      "i2": 0.35,
+      "i3": 0.2,
+      "i4": 0.15
+    },
+    "n_wards": 3,
+    "n_ranked": 2
+  },
+  "wards": [
+    {
+      "ward_id": "w1",
+      "ward_name": "Synthetic North",
+      "status": "ranked",
+      "n_buildings": 10,
+      "n_buildings_with_data": 8,
+      "coverage_pct": 80.0,
+      "share_sinking_gt4": 0.25,
+      "vlm_median_mm_yr": -4.5,
+      "beta_p90_horizon": 0.002,
+      "beta_p90_ratio_horizon": "1/500",
+      "gw_stage_pct": 75.0,
+      "gw_category": "safe",
+      "score": 80.0,
+      "rank": 1,
+      "rank_p05": 1,
+      "rank_p95": 2,
+      "flags": [],
+      "histogram": {
+        "bin_edges": [
+          0,
+          1
+        ],
+        "counts": [
+          8
+        ]
+      }
+    },
+    {
+      "ward_id": "w2",
+      "ward_name": "Synthetic South",
+      "status": "ranked",
+      "n_buildings": 10,
+      "n_buildings_with_data": 7,
+      "coverage_pct": 70.0,
+      "share_sinking_gt4": 0.1,
+      "vlm_median_mm_yr": -2.0,
+      "beta_p90_horizon": 0.001,
+      "beta_p90_ratio_horizon": "1/1000",
+      "gw_stage_pct": null,
+      "gw_category": null,
+      "score": 50.0,
+      "rank": 2,
+      "rank_p05": 1,
+      "rank_p95": 2,
+      "flags": [
+        "groundwater_missing"
+      ],
+      "histogram": null
+    },
+    {
+      "ward_id": "w3",
+      "ward_name": "Synthetic Low Coverage",
+      "status": "insufficient_data",
+      "n_buildings": 10,
+      "n_buildings_with_data": 2,
+      "coverage_pct": 20.0,
+      "share_sinking_gt4": null,
+      "vlm_median_mm_yr": null,
+      "beta_p90_horizon": null,
+      "beta_p90_ratio_horizon": null,
+      "gw_stage_pct": null,
+      "gw_category": null,
+      "score": null,
+      "rank": null,
+      "rank_p05": null,
+      "rank_p95": null,
+      "flags": [
+        "low_coverage"
+      ],
+      "histogram": null
+    }
+  ]
+}

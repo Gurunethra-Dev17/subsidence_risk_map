@@ -1,0 +1,19 @@
+bbox:
+- 76.84
+- 28.4
+- 77.35
+- 28.89
+city: delhi
+contract: C6@1.0
+display_name: Delhi
+mode: public
+paths:
+  out_dir: out/delhi
+  pack_dir: data/pack/delhi-pack-1.0.0
+seed: 42
+utm_epsg: 32643
+weights:
+  i1: 0.3
+  i2: 0.35
+  i3: 0.2
+  i4: 0.15

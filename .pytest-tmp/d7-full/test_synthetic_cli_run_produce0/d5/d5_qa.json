@@ -1,0 +1,136 @@
+{
+  "report_type": "D5 published-risk consistency QA",
+  "generated_utc": "2026-11-24T14:55:50Z",
+  "status": "strict_matches_compared_with_confusion_matrix_unavailable_no_class_crosswalk",
+  "inputs": {
+    "c0": {
+      "path": "C:\\Users\\Rohithkumar\\Documents\\projects\\subsidence_risk_map\\.pytest-tmp\\d7-full\\test_synthetic_cli_run_produce0\\buildings.parquet",
+      "sha256": "f82b48264141e42f7f5c40959d45da2d89d80c0206734ed840d8744ea72ef99b"
+    },
+    "c1": {
+      "path": "C:\\Users\\Rohithkumar\\Documents\\projects\\subsidence_risk_map\\.pytest-tmp\\d7-full\\test_synthetic_cli_run_produce0\\building_metrics.parquet",
+      "sha256": "e5dd9a1de74656ea5de91c03c8ba58fa96732c2b97308ac5ca71e4d0fb939aad"
+    },
+    "published_risk": {
+      "path": "C:\\Users\\Rohithkumar\\Documents\\projects\\subsidence_risk_map\\.pytest-tmp\\d7-full\\test_synthetic_cli_run_produce0\\vt_building_risk.parquet",
+      "sha256": "fb2ec1c854e0d383e2b3be2efdb9fc9f51e25fae6670e4a163a317c391fca166"
+    }
+  },
+  "context_inputs": {
+    "wards": {
+      "path": "C:\\Users\\Rohithkumar\\Documents\\projects\\subsidence_risk_map\\.pytest-tmp\\d7-full\\test_synthetic_cli_run_produce0\\wards.geojson",
+      "sha256": "7d09e532fc380630caac6b4b1b5174a7a9f7a308f6544bcb79eefb97b1e12306"
+    },
+    "pack_manifest": {
+      "path": "C:\\Users\\Rohithkumar\\Documents\\projects\\subsidence_risk_map\\.pytest-tmp\\d7-full\\test_synthetic_cli_run_produce0\\PACK_MANIFEST.json",
+      "sha256": "7497ee796a62f37cbe074998544886e4f45da0bcde9f0ca1eebbb4ae32e30f79"
+    },
+    "d3_ward_index": {
+      "path": "C:\\Users\\Rohithkumar\\Documents\\projects\\subsidence_risk_map\\.pytest-tmp\\d7-full\\test_synthetic_cli_run_produce0\\ward_index.csv",
+      "sha256": "0022a67f8ede3db021676ff6104c6902975a42239400cffc6772a5d1ddb20de7"
+    },
+    "d3_qa": {
+      "path": "C:\\Users\\Rohithkumar\\Documents\\projects\\subsidence_risk_map\\.pytest-tmp\\d7-full\\test_synthetic_cli_run_produce0\\d3_qa.json",
+      "sha256": "d7283a69b38ad938dc0e105ee39ee5c2144e31491a50bf70fd6b7ed4a0a39f36"
+    },
+    "d4_sensitivity": {
+      "path": "C:\\Users\\Rohithkumar\\Documents\\projects\\subsidence_risk_map\\.pytest-tmp\\d7-full\\test_synthetic_cli_run_produce0\\ward_sensitivity.csv",
+      "sha256": "a984e67d54c8dd93301ddb7cb58fd5154582e441279fb982a7672bc01a42fb12"
+    },
+    "config": {
+      "path": "C:\\Users\\Rohithkumar\\Documents\\projects\\subsidence_risk_map\\.pytest-tmp\\d7-full\\test_synthetic_cli_run_produce0\\delhi.yaml",
+      "sha256": "afb9179488afe3ca956eef64626f7821c0ceb21c1a21de5ac0493e8b4c41a887"
+    },
+    "integration_manifest": {
+      "path": "C:\\Users\\Rohithkumar\\Documents\\projects\\subsidence_risk_map\\.pytest-tmp\\d7-full\\test_synthetic_cli_run_produce0\\integration_manifest.json",
+      "sha256": "7e3b69bb3099cef453ab460ca660b61dc3a11ee0831b738245767ade25e1f0d4"
+    }
+  },
+  "geometry": {
+    "method": "strict byte-identical WKB equality after verifying EPSG:4326 GeoParquet metadata",
+    "candidate_methods_not_used": [
+      "centroid containment",
+      "polygon overlap",
+      "nearest feature"
+    ],
+    "reason_not_used": "No source identity or approved spatial threshold/tie rule establishes those correspondences.",
+    "c0": {
+      "rows": 1,
+      "row_groups": 1,
+      "geometry_types": [
+        "Polygon"
+      ],
+      "crs": "EPSG:4326"
+    },
+    "published_risk": {
+      "rows": 1,
+      "row_groups": 1,
+      "geometry_types": [
+        "Polygon"
+      ],
+      "crs": "EPSG:4326"
+    },
+    "counts": {
+      "c0_rows": 1,
+      "vt_rows": 1,
+      "exact_unique_matches": 1,
+      "ambiguous_c0_records": 0,
+      "duplicate_c0_geometry_groups": 0,
+      "duplicate_vt_geometry_groups": 0,
+      "unmatched_c0_records": 0
+    },
+    "match_coverage_all_c0_pct": 100.0,
+    "matched_assigned_ward_buildings": 1,
+    "match_coverage_assigned_wards_pct": 100.0
+  },
+  "published_risk_nonnull_counts": {
+    "risk_insar": 1,
+    "risk_10yrs": 1,
+    "risk_30yrs": 1,
+    "risk_50yrs": 1
+  },
+  "published_geometry_nonnull_count": 1,
+  "published_geometry_topology": {
+    "status": "reused_prior_verified_audit_not_rescanned",
+    "audit_source": "data/AUDIT.md",
+    "previously_reported_valid_nonempty_count": 3517198
+  },
+  "invalid_published_risk_category_rows": 0,
+  "c0_ward_assigned_buildings": 1,
+  "matched_c0_c1_vt_buildings": 1,
+  "matched_records_with_valid_risk_insar": 1,
+  "paired_beta_and_risk_insar_count": 1,
+  "ward_comparison": {
+    "ward_count": 250,
+    "common_ranked_wards": 1,
+    "spearman_score_vs_mean_risk_insar": null,
+    "reason": "No common ranked wards with matched non-null published risk; ward correlation unavailable."
+  },
+  "building_comparison": {
+    "paired_nonnull_count": 1,
+    "spearman_rho": null,
+    "confusion_matrix": [],
+    "reason": "Spearman compares paired beta_horizon with published risk_insar categories; no class crosswalk was supplied for a confusion matrix."
+  },
+  "limitations": [
+    "Published risk categories are a consistency reference, not independent ground truth or collapse probabilities.",
+    "VT source index is non-unique; bldg_id is null in the published-risk layer.",
+    "Strict WKB equality found no correspondences and can miss topologically identical polygons with different encodings.",
+    "No centroid, overlap, or nearest-neighbor threshold was invented.",
+    "C1 vt_risk_insar remains null and was not modified.",
+    "No correlations or confusion matrix were computed from unmatched records.",
+    "C0 ward coverage limitations and D2 proxy groundwater limitations remain as documented upstream."
+  ],
+  "runtime_seconds": 0.072,
+  "outputs": {
+    "vt_consistency.json": {
+      "path": "C:\\Users\\Rohithkumar\\Documents\\projects\\subsidence_risk_map\\.pytest-tmp\\d7-full\\test_synthetic_cli_run_produce0\\d5\\vt_consistency.json",
+      "sha256": "b5ee62abdc7d39c48cfbad734f8aa02031250355891a2e87115608815e5d7b6d"
+    },
+    "ward_vt_consistency.csv": {
+      "path": "C:\\Users\\Rohithkumar\\Documents\\projects\\subsidence_risk_map\\.pytest-tmp\\d7-full\\test_synthetic_cli_run_produce0\\d5\\ward_vt_consistency.csv",
+      "sha256": "a703d01247bf3894d951046d59d6ddd160c08d5f3393111efb975b0c07bf8382"
+    }
+  },
+  "started_utc": "2026-11-24T14:55:50Z"
+}

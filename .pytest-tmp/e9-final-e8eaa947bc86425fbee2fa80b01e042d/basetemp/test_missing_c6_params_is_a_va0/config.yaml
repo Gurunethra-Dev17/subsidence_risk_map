@@ -1,0 +1,19 @@
+bbox:
+- 0
+- 0
+- 1
+- 1
+city: synthetic
+contract: C6@1.0
+display_name: Synthetic
+mode: public
+paths:
+  out_dir: out
+  pack_dir: pack
+seed: 42
+utm_epsg: 32643
+weights:
+  i1: 0.25
+  i2: 0.25
+  i3: 0.25
+  i4: 0.25

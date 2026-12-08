@@ -1,0 +1,1 @@
+{"city": "synthetic-test-city", "data_vintage": "synthetic fixture", "generated_utc": "2026-11-24T12:00:00Z", "engine_version": "synthetic", "params": {"coverage_min": 0.5, "horizon_years": 10}, "weights": {"i1": 0.3, "i2": 0.35, "i3": 0.2, "i4": 0.15}}

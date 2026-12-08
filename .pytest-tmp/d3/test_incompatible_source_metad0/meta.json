@@ -1,0 +1,1 @@
+{"city": "delhi", "data_vintage": "synthetic-pack-v1", "engine_version": "different-engine", "params": {"coverage_min": 0.5, "pair_min_m": 80, "pair_max_m": 120}, "weights": {"i1": 0.3, "i2": 0.35, "i3": 0.2, "i4": 0.15}}

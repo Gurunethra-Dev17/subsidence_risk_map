@@ -1,0 +1,3 @@
+incident_id,lon,lat,city,date,note
+shared-edge,1,0.5,Delhi,2025-01-01,
+outer-edge,0,0.5,Delhi,2025-01-01,

@@ -1,0 +1,6 @@
+incident_id,lon,lat,city,date,note
+missing,,,Delhi,2025-01-01,"address text includes 0.5,0.5"
+partial,0.5,,Delhi,2025-01-01,
+nonnumeric,west,0.5,Delhi,2025-01-01,
+out-of-range,181,0.5,Delhi,2025-01-01,
+valid-no-data,5,5,Delhi,2025-01-01,

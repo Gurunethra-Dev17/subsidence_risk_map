@@ -1,0 +1,1 @@
+{"contract": "C1@1.0", "city": "delhi", "buildings_processed": 2, "engine_version": "fixture-engine", "params_hash": "c90299df982a63561fd9625f2f00391480f738d44e9669276c9f1fbe7770b09e", "params": {"coverage_min": 0.5, "sinking_threshold_mm_yr": -4, "horizon_years": 10, "pair_min_m": 80, "pair_max_m": 120}, "seed": 42}

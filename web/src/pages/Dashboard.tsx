@@ -255,12 +255,6 @@ export default function Dashboard() {
               <div className="page-title-line"><span className="eyebrow">CITY INTELLIGENCE · DELHI PILOT</span></div>
               <h1>{cityLabel} inspection atlas</h1>
               <p className="heading-summary">A map-led view of relative ground-motion indicators and ward inspection priorities.</p>
-            <div className="source-status">
-              <strong>{config.e9 ? 'Authorized Delhi internal preview' : config.internal ? 'Delhi candidate preview' : config.mock ? 'Synthetic data preview' : synthetic ? 'Live API · synthetic demo data' : 'Live API'}</strong>
-              <span>{config.mock ? 'Fictional ward scores, boundaries and radar observations' : synthetic ? 'Fictional ward metrics and boundaries' : city?.data_vintage}</span>
-              {!config.mock && <span role="status">{health.state.status === 'ready' ? `API reachable · ${health.state.data.version}`
-                : health.state.status === 'error' ? 'API health check failed' : 'Checking API health…'}</span>}
-            </div>
           </div>
           {city && <dl className="city-totals">
             <div><dt>Wards monitored</dt><dd>{formatNumber(city.n_wards)}</dd></div>

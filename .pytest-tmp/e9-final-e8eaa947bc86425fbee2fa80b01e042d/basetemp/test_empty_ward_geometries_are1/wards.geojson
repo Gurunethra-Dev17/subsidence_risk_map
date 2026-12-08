@@ -1,0 +1,1 @@
+{"type": "FeatureCollection", "crs": {"type": "name", "properties": {"name": "EPSG:4326"}}, "features": [{"type": "Feature", "geometry": {"type": "MultiPolygon", "coordinates": []}, "properties": {"ward_id": "W1"}}]}

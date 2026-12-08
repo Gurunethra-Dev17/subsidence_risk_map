@@ -1,0 +1,1 @@
+{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"ward_id": "w1"}, "geometry": null}, {"type": "Feature", "properties": {"ward_id": "w2"}, "geometry": null}, {"type": "Feature", "properties": {"ward_id": "w3"}, "geometry": null}]}

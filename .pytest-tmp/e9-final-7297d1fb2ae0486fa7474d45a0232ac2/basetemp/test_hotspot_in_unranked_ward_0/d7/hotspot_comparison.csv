@@ -1,0 +1,2 @@
+hotspot_id,name,literature_title,authors,publication_year,doi,source_url,source_location_detail,observation_period,deformation_magnitude,latitude,longitude,coordinate_status,coordinate_source,coordinate_uncertainty,assignment_status,intersecting_ward_ids,ward_id,ward_name,inspection_score,rank,rank_percentile,rank_p05,rank_p95,priority_band,coverage_pct,eligibility_flags
+h1,h1,,,,,https://example.org/study,,,,0.5,0.5,approximate_locality_reference,Synthetic test point,,assigned_to_unranked_ward,"[""246""]",246,Ward 246,,,,,,unranked,10.0,"[""low_coverage""]"

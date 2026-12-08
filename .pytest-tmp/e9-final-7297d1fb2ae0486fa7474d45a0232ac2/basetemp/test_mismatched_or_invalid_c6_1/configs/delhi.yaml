@@ -1,0 +1,46 @@
+bbox:
+- 76.84
+- 28.4
+- 77.35
+- 28.89
+city: delhi
+contract: C6@9.9
+display_name: Delhi
+mode: public
+params:
+  cell_min_buildings: 5
+  class_edges_ratio:
+  - 1000
+  - 500
+  coverage_min: 0.5
+  footprint_buffer_m: 20
+  grid_m: 250
+  horizon_years: 10
+  min_points: 3
+  pair_distance_variants_m:
+  - - 10
+    - 40
+  - - 10
+    - 60
+  - - 20
+    - 60
+  pair_max_m: 60
+  pair_min_m: 10
+  radius_m: 100
+  radius_variants_m:
+  - 50
+  - 100
+  - 150
+  sens_concentration: 50
+  sens_draws: 500
+  sinking_threshold_mm_yr: -4
+paths:
+  out_dir: out/delhi
+  pack_dir: data/pack/delhi-pack-1.0.0
+seed: 42
+utm_epsg: 32643
+weights:
+  i1: 0.3
+  i2: 0.35
+  i3: 0.2
+  i4: 0.15

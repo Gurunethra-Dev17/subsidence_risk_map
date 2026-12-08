@@ -1,0 +1,13 @@
+{
+  "n_buildings": 1,
+  "spearman_rho": null,
+  "labels": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+  ],
+  "confusion_matrix": [],
+  "note": "Consistency with published categories, not independent ground truth. Spearman is unavailable because the paired values have insufficient variation; no confusion matrix was computed because no class crosswalk was supplied."
+}

@@ -1,0 +1,51 @@
+{
+  "contract": "C3@1.0",
+  "generated_utc": "2026-11-24T12:00:00Z",
+  "vt_consistency": {
+    "n_buildings": 0,
+    "spearman_rho": null,
+    "labels": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "confusion_matrix": [],
+    "note": "Consistency with published categories, not independent ground truth. Not supplied; comparison was not performed. Zero here means no records were processed, not a zero result. No hotspot comparison was supplied. Robustness comparisons were not supplied."
+  },
+  "collapse_check": {
+    "n_incidents_total": 0,
+    "n_in_city": 0,
+    "by_published_risk": {},
+    "by_rank_band": {},
+    "note": "Very small n. No statistical claim. Collapse causes are not attributed to subsidence. Not supplied; comparison was not performed. Zero here means no records were processed; no validation is implied."
+  },
+  "hotspot_check": [],
+  "robustness": {
+    "kendall_tau_weights_mean": null,
+    "rank_range_width_median": null,
+    "radius_variants": []
+  },
+  "fresh_data_check": {
+    "status": "not_run",
+    "note": "Filled by E7 output if the refresh pipeline ran: dates, area, pattern and sign agreement. Not supplied; comparison was not performed."
+  },
+  "figures": [
+    {
+      "id": "ward_score_distribution",
+      "path": "figures/ward_score_distribution.png",
+      "caption": "Delhi ranked-ward scores; no validation comparison."
+    },
+    {
+      "id": "top_priority_ward_ranges",
+      "path": "figures/top_priority_ward_ranges.png",
+      "caption": "Delhi top 15 ward ranks with D4 ranges; descriptive priority, not collapse probability."
+    },
+    {
+      "id": "ward_rank_ranges",
+      "path": "figures/ward_rank_ranges.png",
+      "caption": "Delhi rank intervals copied from sensitivity input."
+    }
+  ]
+}
